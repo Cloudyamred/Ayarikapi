@@ -343,6 +343,55 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
   .card-reveal-face { transform:none;transition:none; }
   .card-reveal-face::after { display:none; }
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  .motion-ready .hero .hero-parallax.is-in-view .hero-cloud {
+    animation:hero-cloud-sway 8s ease-in-out infinite alternate;
+  }
+  .motion-ready .hero .hero-parallax.is-in-view .hero-cloud-small {
+    animation-duration:11s;
+    animation-direction:alternate-reverse;
+  }
+  .motion-ready .hero-parallax.is-in-view .hero-star {
+    animation:hero-star-pop var(--star-cycle,8s) ease-out var(--star-delay,0s) infinite both;
+  }
+  .motion-ready .hero-parallax.is-in-view .hero-sea {
+    transform-origin:bottom left;
+    animation:hero-sea-wave 5.6s ease-in-out infinite alternate;
+  }
+  .brand-ribbon { position:relative; }
+  .motion-ready .hero:has(.hero-parallax.is-in-view) .brand-ribbon::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    -webkit-mask:url('assets/mobile/ribbon.svg') center / 100% 100% no-repeat;
+    mask:url('assets/mobile/ribbon.svg') center / 100% 100% no-repeat;
+    background:linear-gradient(108deg,transparent 42%,#b3fff780 47%,#fff9e9dc 50%,#fad6fd7a 54%,transparent 59%) 130% 0 / 255% 100% no-repeat;
+    opacity:0;
+    animation:ribbon-shine 6s ease-in-out 1.2s infinite;
+  }
+  @keyframes hero-cloud-sway {
+    from { transform:translateX(-10px); }
+    to { transform:translateX(12px); }
+  }
+  @keyframes hero-star-pop {
+    0%,58%,100% { opacity:0;transform:scale(.55) rotate(-9deg); }
+    9% { opacity:.92;transform:scale(1.11) rotate(3deg); }
+    17%,38% { opacity:.84;transform:scale(1) rotate(0deg); }
+  }
+  @keyframes hero-sea-wave {
+    0% { transform:skewX(-1.2deg) scaleY(.98); }
+    50% { transform:skewX(.8deg) scaleY(1.04); }
+    100% { transform:skewX(-.35deg) scaleY(1); }
+  }
+  @keyframes ribbon-shine {
+    0% { background-position:130% 0;opacity:0; }
+    4% { opacity:.65; }
+    24% { opacity:.65; }
+    31%,100% { background-position:-35% 0;opacity:0; }
+  }
+}
 </style>
 <link rel="stylesheet" href="mobile-motion.css?v=4">
 <script src="mobile-motion.js?v=2" defer></script>
@@ -359,9 +408,9 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
     <div class="hero-parallax" aria-hidden="true">
       <img class="hero-cloud hero-cloud-large" data-depth=".09" src="assets/mobile/cloud-1.svg" alt="" decoding="async">
       <img class="hero-cloud hero-cloud-small" data-depth=".07" src="assets/mobile/cloud-2.svg" alt="" decoding="async">
-      <img class="hero-star-1" data-depth=".045" src="assets/mobile/star-1.svg" alt="" decoding="async">
-      <img class="hero-star-2" data-depth=".04" src="assets/mobile/star-2.svg" alt="" decoding="async">
-      <img class="hero-star-3" data-depth=".035" src="assets/mobile/star-3.svg" alt="" decoding="async">
+      <img class="hero-star hero-star-1" data-depth=".045" src="assets/mobile/star-1.svg" alt="" decoding="async">
+      <img class="hero-star hero-star-2" data-depth=".04" src="assets/mobile/star-2.svg" alt="" decoding="async">
+      <img class="hero-star hero-star-3" data-depth=".035" src="assets/mobile/star-3.svg" alt="" decoding="async">
       <img class="hero-sea" data-depth="-.065" src="assets/mobile/sea.svg" alt="" decoding="async">
     </div>
     <header class="brand">
@@ -746,6 +795,12 @@ function revealCollectibleCard() {
     document.getElementById('brand-title').focus({preventScroll:true});
   }, {once:true});
 }
+
+// Independent offsets and durations keep the hero stars from popping in unison.
+document.querySelectorAll('.hero-parallax .hero-star').forEach((star, index) => {
+  star.style.setProperty('--star-cycle', (6.5 + Math.random() * 3.5).toFixed(2) + 's');
+  star.style.setProperty('--star-delay', (index * 1.4 + Math.random() * 1.2).toFixed(2) + 's');
+});
 
 playSiteIntro().catch(() => {}).then(revealCollectibleCard);
 </script>
