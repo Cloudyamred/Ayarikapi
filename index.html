@@ -232,8 +232,12 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
   border:1px solid #ffa8c1;
   background:radial-gradient(ellipse at 50% 26%,#53384d 0%,transparent 68%),#302730;
   box-shadow:0 20px 60px #1a12168c;
+  scrollbar-width:none;
 }
+#card-reveal::-webkit-scrollbar { display:none; }
 #card-reveal::backdrop {
+  -webkit-backdrop-filter:blur(5px);
+  backdrop-filter:blur(5px);
   background-image:
     url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22190%22%20height%3D%22180%22%20viewBox%3D%220%200%20190%20180%22%3E%3Cpath%20fill%3D%22%23fff0ca%22%20opacity%3D%220.67%22%20d%3D%22M26%2019l1.1500000000000001%203.85l3.85%201.1500000000000001l-3.85%201.1500000000000001l-1.1500000000000001%203.85l-1.1500000000000001%20-3.85l-3.85%20-1.1500000000000001l3.85%20-1.1500000000000001z%22/%3E%3Ccircle%20fill%3D%22%23fff1d6%22%20opacity%3D%220.73%22%20cx%3D%22150%22%20cy%3D%2252%22%20r%3D%221.4%22/%3E%3Ccircle%20fill%3D%22%23ffa7cb%22%20opacity%3D%220.8%22%20cx%3D%2268%22%20cy%3D%22125%22%20r%3D%221%22/%3E%3Cpath%20fill%3D%22%23fff6e9%22%20opacity%3D%220.52%22%20d%3D%22M166%20158l0.6900000000000001%202.31l2.31%200.6900000000000001l-2.31%200.6900000000000001l-0.6900000000000001%202.31l-0.6900000000000001%20-2.31l-2.31%20-0.6900000000000001l2.31%20-0.6900000000000001z%22/%3E%3Ccircle%20fill%3D%22%23fff1d6%22%20opacity%3D%220.47%22%20cx%3D%22102%22%20cy%3D%2281%22%20r%3D%221%22/%3E%3C/svg%3E'),
     url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22246%22%20height%3D%22220%22%20viewBox%3D%220%200%20246%20220%22%3E%3Cpath%20fill%3D%22%23ffc0e4%22%20opacity%3D%220.47%22%20d%3D%22M205%20139l1.3800000000000001%204.62l4.62%201.3800000000000001l-4.62%201.3800000000000001l-1.3800000000000001%204.62l-1.3800000000000001%20-4.62l-4.62%20-1.3800000000000001l4.62%20-1.3800000000000001z%22/%3E%3Cpath%20fill%3D%22%23fff2cb%22%20opacity%3D%220.51%22%20d%3D%22M44%20178.8l0.7360000000000001%202.4640000000000004l2.4640000000000004%200.7360000000000001l-2.4640000000000004%200.7360000000000001l-0.7360000000000001%202.4640000000000004l-0.7360000000000001%20-2.4640000000000004l-2.4640000000000004%20-0.7360000000000001l2.4640000000000004%20-0.7360000000000001z%22/%3E%3Ccircle%20fill%3D%22%23fff1d6%22%20opacity%3D%220.56%22%20cx%3D%22109%22%20cy%3D%2267%22%20r%3D%221.4%22/%3E%3Ccircle%20fill%3D%22%23fff0dd%22%20opacity%3D%220.47%22%20cx%3D%22221%22%20cy%3D%2234%22%20r%3D%221%22/%3E%3Ccircle%20fill%3D%22%23ffc0e4%22%20opacity%3D%220.43%22%20cx%3D%2292%22%20cy%3D%22202%22%20r%3D%221%22/%3E%3C/svg%3E'),
@@ -390,7 +394,7 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
   <section class="collaboration" aria-labelledby="collab-title">
     <h2 id="collab-title">Let’s create something<br> together!</h2>
     <div class="collaboration-action">
-      <p>Untuk Kolaborasi, voice acting, dan<br> brand campaign/ partnership</p>
+      <p>Untuk kolaborasi, voice acting, dan<br> brand campaign/partnership</p>
       <button type="button" id="collab-inquiry" aria-haspopup="dialog"><img class="ui-icon" src="assets/mobile/mail.svg" alt="" decoding="async">Collab with me!</button>
     </div>
   </section>
