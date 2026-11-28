@@ -8,6 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=M+PLUS+U:wght@500..900&display=swap" rel="stylesheet">
+<script>
+if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && Element.prototype.animate) {
+  document.documentElement.classList.add('has-intro');
+}
+if (new URLSearchParams(window.location.search).get('card') === 'batch-1') {
+  const cardPreload = document.createElement('link');
+  cardPreload.rel = 'preload';
+  cardPreload.as = 'image';
+  cardPreload.href = 'card-front.jpg';
+  document.head.append(cardPreload);
+}
+</script>
 <style>
 :root{
   --ink:#303232;--pink:#ffd4d6;--peach:#ffe6d4;--aqua:#bcecf0;--cyan:#72dcec;
@@ -166,6 +178,34 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
   .mobile-scrollbar span{display:block;width:var(--thumb-width, 45%);height:100%;border:1px solid #f6a2b8;border-radius:20px;background:#fffaf0;transform:translateX(var(--thumb-offset,0px))}
 }
 
+
+.site-intro { display:none; }
+.has-intro .site-intro {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:grid;
+  place-items:center;
+  background:#ffcbd0;
+  color:#443a36;
+}
+.intro-word {
+  position:relative;
+  display:flex;
+  gap:.055em;
+  font:750 clamp(1.5rem,10vw,4.25rem)/1 var(--title);
+}
+.intro-word span { display:block;transform-origin:center bottom; }
+.intro-star {
+  position:absolute;
+  left:0;
+  bottom:100%;
+  width:.63em;
+  aspect-ratio:29.89 / 36.39;
+  background:url('data:image/svg+xml,%3Csvg%20id%3D%22Layer_2%22%20data-name%3D%22Layer%202%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20xmlns%3Axlink%3D%22http%3A//www.w3.org/1999/xlink%22%20viewBox%3D%220%200%2029.89%2036.39%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3Cstyle%3E%0A%20%20%20%20%20%20.cls-1%20%7B%0A%20%20%20%20%20%20%20%20fill%3A%20%23fff%3B%0A%20%20%20%20%20%20%7D%0A%0A%20%20%20%20%20%20.cls-2%20%7B%0A%20%20%20%20%20%20%20%20fill%3A%20url%28%23linear-gradient%29%3B%0A%20%20%20%20%20%20%20%20stroke%3A%20%23365e6b%3B%0A%20%20%20%20%20%20%20%20stroke-miterlimit%3A%2010%3B%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%3C/style%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22linear-gradient%22%20x1%3D%2211.25%22%20y1%3D%2216.2%22%20x2%3D%2225.33%22%20y2%3D%2225.76%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235ae9f9%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22.39%22%20stop-color%3D%22%2300d3be%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23239cc5%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22.8%22%20stop-color%3D%22%2300a0af%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Cg%20id%3D%22Layer_1-2%22%20data-name%3D%22Layer%201%22%3E%0A%20%20%20%20%3Cpath%20class%3D%22cls-2%22%20d%3D%22M1.99%2C14.46l7.23-1.67c.51-.12.95-.44%2C1.22-.9L16.63%2C1.44c.97-1.65%2C3.51-1%2C3.56.92l.34%2C11.7c.01.58.29%2C1.12.75%2C1.47l7.35%2C5.61c1.56%2C1.2.53%2C3.68-1.41%2C3.43l-8.23-1.09c-.81-.1-1.59.31-1.96%2C1.04l-5.22%2C10.32c-.91%2C1.81-3.65%2C1.14-3.63-.89l.14-11.92c0-.79-.47-1.51-1.21-1.8l-5.39-2.12C-.04%2C17.42.15%2C14.88%2C1.99%2C14.46Z%22/%3E%0A%20%20%20%20%3Cellipse%20class%3D%22cls-1%22%20cx%3D%2213.29%22%20cy%3D%2211.9%22%20rx%3D%223.54%22%20ry%3D%22.79%22%20transform%3D%22translate%28-4.01%2016.24%29%20rotate%28-55.9%29%22/%3E%0A%20%20%20%20%3Cellipse%20class%3D%22cls-1%22%20cx%3D%228.68%22%20cy%3D%2214.92%22%20rx%3D%223.2%22%20ry%3D%22.79%22%20transform%3D%22translate%28-2.01%201.36%29%20rotate%28-8.06%29%22/%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E') center / contain no-repeat;
+  opacity:0;
+}
+
 #card-reveal {
   width:min(calc(100% - 28px),430px);
   max-height:calc(100dvh - 24px);
@@ -173,11 +213,33 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
   text-align:center;
   color:#fff9ee;
   border:1px solid #ffa8c1;
-  background:radial-gradient(ellipse at 50% 0%,#2a595e 0%,transparent 65%),#302b32;
+  background:radial-gradient(ellipse at 50% 26%,#53384d 0%,transparent 68%),#302730;
   box-shadow:4px 4px 0 #ffa4be,0 20px 60px #1a1216aa;
 }
-#card-reveal::backdrop { background:#242027cc; }
-#card-reveal h2 { font-size:clamp(1.12rem,5vw,1.45rem);font-weight:600; }
+#card-reveal::backdrop {
+  background:radial-gradient(ellipse at 50% 40%,#a4477080 0%,#402038bc 44%,#1a1324ed 100%);
+}
+.card-reveal-art { position:relative;isolation:isolate; }
+.card-reveal-burst { position:absolute;inset:0;z-index:1;pointer-events:none; }
+.card-reveal-burst::before {
+  content:"";
+  position:absolute;
+  inset:-8% -11%;
+  background:radial-gradient(ellipse,#fff0cfa8 0%,#ffa4cd59 30%,transparent 66%);
+  opacity:0;
+}
+.card-spark {
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:var(--size);
+  height:var(--size);
+  margin:calc(var(--size)/-2);
+  background:var(--color);
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  opacity:0;
+}
+.card-reveal-copy { position:relative;z-index:2; }
 .card-reveal-stage {
   display:block;
   width:min(100%,280px,max(132px,calc((100dvh - 172px) * .72)));
@@ -217,10 +279,31 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
   font-weight:600;
 }
 @media(prefers-reduced-motion:no-preference) {
-  #card-reveal[open] { animation:card-reveal-in .28s ease-out both; }
-  @keyframes card-reveal-in {
-    from { opacity:0;transform:translateY(10px) scale(.97); }
+  #card-reveal[open] { animation:card-panel-in .24s ease-out both; }
+  #card-reveal[open] .card-reveal-burst::before { animation:card-flash .62s ease-out .08s both; }
+  #card-reveal[open] .card-spark { animation:card-spark-out .77s ease-out var(--delay) both; }
+  #card-reveal[open] .card-reveal-stage { animation:card-rise .68s cubic-bezier(.19,.7,.22,1) .13s both; }
+  #card-reveal[open] .card-reveal-copy { animation:card-copy-in .34s ease-out .62s both; }
+  @keyframes card-panel-in { from { opacity:0; } to { opacity:1; } }
+  @keyframes card-flash {
+    0% { opacity:0;scale:.4; }
+    27% { opacity:1; }
+    100% { opacity:0;scale:1.15; }
+  }
+  @keyframes card-spark-out {
+    0% { opacity:0;transform:rotate(var(--angle)) translateX(12px) rotate(0deg) scale(.14); }
+    23% { opacity:1; }
+    65% { opacity:.94; }
+    100% { opacity:0;transform:rotate(var(--angle)) translateX(var(--distance)) rotate(75deg) scale(.65); }
+  }
+  @keyframes card-rise {
+    from { opacity:0;transform:translateY(25px) scale(.94); }
+    40% { opacity:1; }
     to { opacity:1;transform:translateY(0) scale(1); }
+  }
+  @keyframes card-copy-in {
+    from { opacity:0;transform:translateY(8px); }
+    to { opacity:1;transform:translateY(0); }
   }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -232,6 +315,9 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
 <script src="mobile-motion.js?v=2" defer></script>
 </head>
 <body>
+<div class="site-intro" aria-hidden="true">
+  <div class="intro-word"><span>A</span><span>Y</span><span>A</span><span>R</span><span>I</span><span>K</span><span>A</span><span>P</span><span>I</span><i class="intro-star"></i></div>
+</div>
 <main class="page">
   <section class="hero" aria-labelledby="brand-title">
     <div class="hero-parallax" aria-hidden="true">
@@ -305,17 +391,21 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
 </main>
 
 <template id="card-reveal-template">
-  <dialog id="card-reveal" aria-labelledby="card-reveal-title" aria-describedby="card-reveal-message">
-    <div class="card-reveal-stage">
-      <div class="card-reveal-face">
-        <img src="card-front.jpg" width="664" height="920" alt="Ilustrasi sisi depan kartu Ayarikapi" draggable="false">
+  <dialog id="card-reveal" aria-label="Kartu koleksi Ayarikapi" aria-describedby="card-reveal-message">
+    <div class="card-reveal-art">
+      <div class="card-reveal-stage">
+        <div class="card-reveal-face">
+          <img src="card-front.jpg" width="664" height="920" alt="Ilustrasi sisi depan kartu Ayarikapi" draggable="false">
+        </div>
       </div>
+      <div class="card-reveal-burst" aria-hidden="true"></div>
     </div>
-    <h2 id="card-reveal-title">Ayarikapi Batch 1</h2>
-    <p class="card-reveal-message" id="card-reveal-message">Kamu baru saja mendapatkan <strong>kartu ke-<span></span> dari 50</strong>.</p>
-    <form method="dialog">
-      <button type="submit" class="card-reveal-continue" autofocus>Lanjut ke website</button>
-    </form>
+    <div class="card-reveal-copy">
+      <p class="card-reveal-message" id="card-reveal-message">Kamu baru saja mendapatkan <strong>kartu ke-<span></span> dari 50!</strong></p>
+      <form method="dialog">
+        <button type="submit" class="card-reveal-continue" autofocus>Lanjut ke website</button>
+      </form>
+    </div>
   </dialog>
 </template>
 
@@ -504,7 +594,51 @@ function playVideo(post, platform) {
 document.querySelector('#close-player').addEventListener('click', () => player.close());
 player.addEventListener('close', () => frameSlot.replaceChildren());
 
-(() => {
+async function playSiteIntro() {
+  const intro = document.querySelector('.site-intro');
+  if (!document.documentElement.classList.contains('has-intro')) {
+    intro.remove();
+    return;
+  }
+
+  const main = document.querySelector('main');
+  main.inert = true;
+  try {
+    const star = intro.querySelector('.intro-star');
+    const letters = [...intro.querySelectorAll('.intro-word span')];
+    const step = 143;
+    const firstHit = 135;
+    const starWidth = star.offsetWidth;
+    const centers = letters.map(letter => letter.offsetLeft + (letter.offsetWidth - starWidth) / 2);
+    const duration = firstHit + step * letters.length;
+    const flight = [{offset:0,transform:`translate(${centers[0] - 22}px,-48px) rotate(-24deg)`,opacity:1,easing:'ease-in'}];
+
+    centers.forEach((x, index) => {
+      const hit = firstHit + step * index;
+      flight.push({offset:hit / duration,transform:`translate(${x}px,1px) rotate(11deg) scale(1.13,.86)`,opacity:1,easing:'ease-out'});
+      if (index < centers.length - 1) {
+        const middle = (x + centers[index + 1]) / 2;
+        flight.push({offset:(hit + step / 2) / duration,transform:`translate(${middle}px,-26px) rotate(-9deg)`,opacity:1,easing:'ease-in'});
+      }
+      letters[index].animate([
+        {transform:'none'},
+        {offset:.27,transform:'translateY(.1em) scale(1.08,.78)'},
+        {offset:.66,transform:'translateY(-.035em) scale(.99,1.06)'},
+        {transform:'none'}
+      ], {delay:hit,duration:230,easing:'ease-out'});
+    });
+
+    flight.push({offset:1,transform:`translate(${centers.at(-1) + 30}px,-38px) rotate(40deg) scale(.8)`,opacity:0});
+    await star.animate(flight,{duration,fill:'forwards'}).finished;
+    await intro.animate([{opacity:1},{opacity:0}],{duration:190,easing:'ease-out',fill:'forwards'}).finished;
+  } finally {
+    document.documentElement.classList.remove('has-intro');
+    intro.remove();
+    main.inert = false;
+  }
+}
+
+function revealCollectibleCard() {
   const url = new URL(window.location.href);
   if (url.searchParams.get('card') !== 'batch-1') return;
 
@@ -525,6 +659,18 @@ player.addEventListener('close', () => frameSlot.replaceChildren());
     number ??= pick();
   }
   view.querySelector('.card-reveal-message span').textContent = String(number);
+  const burst = view.querySelector('.card-reveal-burst');
+  const colors = ['#ffe6a8','#ffc0de','#fff8ee','#b2f4f1'];
+  for (let index = 0; index < 18; index++) {
+    const sparkle = document.createElement('i');
+    sparkle.className = 'card-spark';
+    sparkle.style.setProperty('--angle', (index * 20 + 8) + 'deg');
+    sparkle.style.setProperty('--distance', `min(${27 + (index % 4) * 4}vw, ${105 + (index % 4) * 11}px)`);
+    sparkle.style.setProperty('--size', (8 + (index * 5 % 11)) + 'px');
+    sparkle.style.setProperty('--delay', (70 + (index % 4) * 30) + 'ms');
+    sparkle.style.setProperty('--color', colors[index % colors.length]);
+    burst.append(sparkle);
+  }
   document.body.append(view);
   dialog.showModal();
 
@@ -572,7 +718,9 @@ player.addEventListener('close', () => frameSlot.replaceChildren());
     dialog.remove();
     document.getElementById('brand-title').focus({preventScroll:true});
   }, {once:true});
-})();
+}
+
+playSiteIntro().catch(() => {}).then(revealCollectibleCard);
 </script>
 </body>
 </html>
