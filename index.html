@@ -165,6 +165,68 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
   .mobile-scrollbar{display:block;width:100%;height:8px;margin-top:12px;overflow:hidden;border-radius:20px;background:#d0dcd4}
   .mobile-scrollbar span{display:block;width:var(--thumb-width, 45%);height:100%;border:1px solid #f6a2b8;border-radius:20px;background:#fffaf0;transform:translateX(var(--thumb-offset,0px))}
 }
+
+#card-reveal {
+  width:min(calc(100% - 28px),430px);
+  max-height:calc(100dvh - 24px);
+  padding:clamp(16px,4vw,26px);
+  text-align:center;
+  color:#fff9ee;
+  border:1px solid #ffa8c1;
+  background:radial-gradient(ellipse at 50% 0%,#2a595e 0%,transparent 65%),#302b32;
+  box-shadow:4px 4px 0 #ffa4be,0 20px 60px #1a1216aa;
+}
+#card-reveal::backdrop { background:#242027cc; }
+#card-reveal h2 { font-size:clamp(1.12rem,5vw,1.45rem);font-weight:600; }
+.card-reveal-stage {
+  display:block;
+  width:min(100%,280px,max(132px,calc((100dvh - 172px) * .72)));
+  margin:0 auto 14px;
+  perspective:760px;
+  touch-action:none;
+}
+.card-reveal-face {
+  position:relative;
+  display:block;
+  border-radius:5px;
+  overflow:hidden;
+  box-shadow:0 12px 26px #140f1aa0;
+  transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  transition:transform .24s ease-out;
+}
+.card-reveal-stage[data-tilting] .card-reveal-face { transition-duration:.07s; }
+.card-reveal-face img { display:block;width:100%;height:auto; }
+.card-reveal-face::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:0;
+  background:radial-gradient(ellipse at var(--shine-x,50%) var(--shine-y,50%),#fff8,transparent 63%);
+  transition:opacity .22s ease-out;
+  pointer-events:none;
+}
+.card-reveal-stage[data-tilting] .card-reveal-face::after { opacity:.6; }
+.card-reveal-message { margin:5px 0 14px;color:#f9e8ef;font-size:.93rem;line-height:1.35; }
+.card-reveal-message strong { color:#e9f8b7; }
+.card-reveal-continue {
+  min-height:44px;
+  padding:7px 20px;
+  color:#251d28;
+  background:linear-gradient(120deg,#f2f8b5,#c7ec97);
+  border:1px solid #ff86ad;
+  font-weight:600;
+}
+@media(prefers-reduced-motion:no-preference) {
+  #card-reveal[open] { animation:card-reveal-in .28s ease-out both; }
+  @keyframes card-reveal-in {
+    from { opacity:0;transform:translateY(10px) scale(.97); }
+    to { opacity:1;transform:translateY(0) scale(1); }
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .card-reveal-face { transform:none;transition:none; }
+  .card-reveal-face::after { display:none; }
+}
 </style>
 <link rel="stylesheet" href="mobile-motion.css?v=4">
 <script src="mobile-motion.js?v=2" defer></script>
@@ -181,7 +243,7 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
       <img class="hero-sea" data-depth="-.065" src="assets/mobile/sea.svg" alt="" decoding="async">
     </div>
     <header class="brand">
-      <h1 id="brand-title">AYARIKAPI</h1>
+      <h1 id="brand-title" tabindex="-1">AYARIKAPI</h1>
       <div class="brand-ribbon"><img src="assets/mobile/ribbon.svg" alt="Stream | Voice | Content" width="657" height="62"></div>
     </header>
     <div class="hero-artwork">
@@ -241,6 +303,21 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
     <div class="credit-strip">Created with <span aria-label="love">♥</span> by <a href="https://github.com/Cloudyamred">cloudyamred</a></div>
   </footer>
 </main>
+
+<template id="card-reveal-template">
+  <dialog id="card-reveal" aria-labelledby="card-reveal-title" aria-describedby="card-reveal-message">
+    <div class="card-reveal-stage">
+      <div class="card-reveal-face">
+        <img src="card-front.jpg" width="664" height="920" alt="Ilustrasi sisi depan kartu Ayarikapi" draggable="false">
+      </div>
+    </div>
+    <h2 id="card-reveal-title">Ayarikapi Batch 1</h2>
+    <p class="card-reveal-message" id="card-reveal-message">Kamu baru saja mendapatkan <strong>kartu ke-<span></span> dari 50</strong>.</p>
+    <form method="dialog">
+      <button type="submit" class="card-reveal-continue" autofocus>Lanjut ke website</button>
+    </form>
+  </dialog>
+</template>
 
 <dialog id="inquiry" aria-labelledby="inquiry-title" aria-describedby="form-note">
   <div class="dialog-inner">
@@ -426,6 +503,76 @@ function playVideo(post, platform) {
 }
 document.querySelector('#close-player').addEventListener('click', () => player.close());
 player.addEventListener('close', () => frameSlot.replaceChildren());
+
+(() => {
+  const url = new URL(window.location.href);
+  if (url.searchParams.get('card') !== 'batch-1') return;
+
+  const view = document.getElementById('card-reveal-template').content.cloneNode(true);
+  const dialog = view.querySelector('dialog');
+  const stage = view.querySelector('.card-reveal-stage');
+  const storageKey = 'ayarikapi.card.batch-1';
+  const batchSize = 50;
+  const pick = () => Math.floor(Math.random() * batchSize) + 1;
+  let number;
+  try {
+    number = Number(localStorage.getItem(storageKey));
+    if (!Number.isInteger(number) || number < 1 || number > batchSize) {
+      number = pick();
+      localStorage.setItem(storageKey, String(number));
+    }
+  } catch {
+    number ??= pick();
+  }
+  view.querySelector('.card-reveal-message span').textContent = String(number);
+  document.body.append(view);
+  dialog.showModal();
+
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let dragPointer = null;
+
+  function tilt(event) {
+    if (motion.matches || (dragPointer !== null && event.pointerId !== dragPointer)) return;
+    if (event.pointerType !== 'mouse' && dragPointer !== event.pointerId) return;
+    const bounds = stage.getBoundingClientRect();
+    const clamp = n => Math.max(0, Math.min(1, n));
+    const x = clamp((event.clientX - bounds.left) / bounds.width);
+    const y = clamp((event.clientY - bounds.top) / bounds.height);
+    stage.toggleAttribute('data-tilting', true);
+    stage.style.setProperty('--tilt-x', ((.5 - y) * 24) + 'deg');
+    stage.style.setProperty('--tilt-y', ((x - .5) * 24) + 'deg');
+    stage.style.setProperty('--shine-x', (x * 100) + '%');
+    stage.style.setProperty('--shine-y', (y * 100) + '%');
+  }
+
+  function resetTilt() {
+    stage.removeAttribute('data-tilting');
+    stage.style.removeProperty('--tilt-x');
+    stage.style.removeProperty('--tilt-y');
+  }
+
+  stage.addEventListener('pointerdown', event => {
+    if (motion.matches || event.pointerType === 'mouse' || dragPointer !== null) return;
+    dragPointer = event.pointerId;
+    stage.setPointerCapture(dragPointer);
+    tilt(event);
+  });
+  stage.addEventListener('pointermove', tilt);
+  stage.addEventListener('pointerleave', () => {
+    if (dragPointer === null) resetTilt();
+  });
+  stage.addEventListener('lostpointercapture', event => {
+    if (event.pointerId !== dragPointer) return;
+    dragPointer = null;
+    resetTilt();
+  });
+  dialog.addEventListener('close', () => {
+    url.searchParams.delete('card');
+    window.history.replaceState(window.history.state, '', url);
+    dialog.remove();
+    document.getElementById('brand-title').focus({preventScroll:true});
+  }, {once:true});
+})();
 </script>
 </body>
 </html>
