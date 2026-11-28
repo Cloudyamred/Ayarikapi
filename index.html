@@ -71,7 +71,6 @@ dialog::backdrop{background:#29353599}
 .dialog-inner{padding:15px}
 .dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
 .close{width:42px;height:42px;flex:0 0 auto;border:1px solid var(--ink);background:var(--pink);font-size:1.5rem;line-height:1}
-.form-note{font-size:.84rem;color:var(--muted);margin-bottom:13px}
 form{display:grid;gap:11px}
 label{display:grid;gap:4px;font-weight:720;font-size:.89rem}
 .field-notes{font-weight:400;color:var(--muted)}
@@ -533,10 +532,9 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
   </dialog>
 </template>
 
-<dialog id="inquiry" aria-labelledby="inquiry-title" aria-describedby="form-note">
+<dialog id="inquiry" aria-labelledby="inquiry-title">
   <div class="dialog-inner">
     <div class="dialog-head"><h2 id="inquiry-title">Let’s work together!</h2><button type="button" id="close-inquiry" class="close" aria-label="Tutup form">×</button></div>
-    <p class="form-note" id="form-note">Ceritakan rencana kolaborasimu. Kamu bisa cek dan kirim pesannya di WhatsApp.</p>
     <form id="inquiry-form" method="dialog">
       <label>Nama<input name="name" autocomplete="name" maxlength="100" required></label>
       <label><span>Email <span class="field-notes">(opsional)</span></span><input name="email" type="email" autocomplete="email" maxlength="150"></label>
