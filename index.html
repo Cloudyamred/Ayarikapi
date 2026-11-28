@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=M+PLUS+U:wght@500..900&display=swap" rel="stylesheet">
 <script>
-if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && Element.prototype.animate) {
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.classList.add('has-intro');
 }
 if (new URLSearchParams(window.location.search).get('card') === 'batch-1') {
@@ -101,7 +101,7 @@ h1{font-weight:750;letter-spacing:.14em;font-size:clamp(1.8rem,9.5vw,3rem)}
 
 .tile{transition:transform .18s ease}
 button.tile{padding:0;text-align:left;color:inherit;font-family:inherit}
-button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;translate:-50% -50%;z-index:1;background:#423936de;color:#fff9e8;padding:5px 12px;border:1px solid #fff8e2}
+button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;background:#423936de;color:#fff9e8;padding:5px 12px;border:1px solid #fff8e2}
 #player{width:min(calc(100% - 24px),760px)}
 .video-frame{aspect-ratio:16/9;margin:8px 0;background:var(--ink)}
 .video-frame iframe{display:block;width:100%;height:100%;border:0}
@@ -185,6 +185,7 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
   z-index:100;
   display:grid;
   place-items:center;
+  animation:intro-fade .24s ease-out 1.1s both;
   background:#ffcbd0;
   color:#443a36;
 }
@@ -212,6 +213,12 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
   border-radius:inherit;
   background:linear-gradient(90deg,#5ae9f9,#239cc5);
 }
+.has-intro .intro-progress {
+  animation:intro-fill 1.1s cubic-bezier(.25,.65,.38,1) both;
+}
+@keyframes intro-fill { from { width:0; } to { width:100%; } }
+@keyframes intro-fade { from { opacity:1; } to { opacity:0; } }
+
 .intro-star {
   position:absolute;
   top:50%;
@@ -318,12 +325,12 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
     to { background-position:190px -180px,-210px -196px,center; }
   }
   @keyframes card-flash {
-    0% { opacity:0;scale:.4; }
+    0% { opacity:0;transform:scale(.4); }
     27% { opacity:1; }
-    100% { opacity:0;scale:1.15; }
+    100% { opacity:0;transform:scale(1.15); }
   }
   @keyframes card-spark-out {
-    0% { opacity:0;transform:rotate(var(--angle)) translateX(12px) rotate(0deg) scale(.14); }
+    0% { opacity:0;transform:rotate(var(--angle)) translate(12px,var(--parallax-y,0px)) rotate(0deg) scale(.14); }
     23% { opacity:1; }
     65% { opacity:.94; }
     100% { opacity:0;transform:rotate(var(--angle)) translateX(var(--distance)) rotate(75deg) scale(.65); }
@@ -343,6 +350,15 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
   .card-reveal-face::after { display:none; }
 }
 
+.hero .hero-parallax img {
+  translate:none;
+  transform:translateY(var(--parallax-y,0px));
+}
+.page img, #card-reveal img {
+  -webkit-touch-callout:none;
+  -webkit-user-drag:none;
+  user-select:none;
+}
 @media (prefers-reduced-motion:no-preference) {
   .motion-ready .hero .hero-parallax.is-in-view .hero-cloud {
     animation:hero-cloud-sway 8s ease-in-out infinite alternate;
@@ -359,7 +375,7 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
     animation:hero-sea-wave 5.6s ease-in-out infinite alternate;
   }
   .brand-ribbon { position:relative; }
-  .motion-ready .hero:has(.hero-parallax.is-in-view) .brand-ribbon::after {
+  .motion-ready .brand-ribbon.is-in-view::after {
     content:"";
     position:absolute;
     inset:0;
@@ -371,18 +387,18 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
     animation:ribbon-shine 6s ease-in-out 1.2s infinite;
   }
   @keyframes hero-cloud-sway {
-    from { transform:translateX(-10px); }
-    to { transform:translateX(12px); }
+    from { transform:translate(-10px,var(--parallax-y,0px)); }
+    to { transform:translate(12px,var(--parallax-y,0px)); }
   }
   @keyframes hero-star-pop {
-    0%,58%,100% { opacity:0;transform:scale(.55) rotate(-9deg); }
-    9% { opacity:.92;transform:scale(1.11) rotate(3deg); }
-    17%,38% { opacity:.84;transform:scale(1) rotate(0deg); }
+    0%,58%,100% { opacity:0;transform:translateY(var(--parallax-y,0px)) scale(.55) rotate(-9deg); }
+    9% { opacity:.92;transform:translateY(var(--parallax-y,0px)) scale(1.11) rotate(3deg); }
+    17%,38% { opacity:.84;transform:translateY(var(--parallax-y,0px)) scale(1) rotate(0deg); }
   }
   @keyframes hero-sea-wave {
-    0% { transform:skewX(-1.2deg) scaleY(.98); }
-    50% { transform:skewX(.8deg) scaleY(1.04); }
-    100% { transform:skewX(-.35deg) scaleY(1); }
+    0% { transform:translateY(var(--parallax-y,0px)) skewX(-1.2deg) scaleY(.98); }
+    50% { transform:translateY(var(--parallax-y,0px)) skewX(.8deg) scaleY(1.04); }
+    100% { transform:translateY(var(--parallax-y,0px)) skewX(-.35deg) scaleY(1); }
   }
   @keyframes ribbon-shine {
     0% { background-position:130% 0;opacity:0; }
@@ -393,7 +409,31 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
 }
 </style>
 <link rel="stylesheet" href="mobile-motion.css?v=4">
-<script src="mobile-motion.js?v=2" defer></script>
+<style>
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes heart-sequence {
+    0%,58%,100% { opacity:0;transform:scale(.7); }
+    8%,47% { opacity:1;transform:scale(1); }
+  }
+  @keyframes grok-pop {
+    from { opacity:0;transform:scale(.3) rotate(-9deg); }
+    to { opacity:1;transform:scale(1) rotate(0deg); }
+  }
+  @keyframes mascot-enter {
+    from { opacity:0;transform:translateX(80%); }
+    to { opacity:1;transform:translateX(0); }
+  }
+  @keyframes mascot-line {
+    from { opacity:0;transform:translate(4px,3px) rotate(-5deg); }
+    to { opacity:1;transform:translate(0,0) rotate(-5deg); }
+  }
+}
+@supports not (rotate:1deg) {
+  .community-frog { transform:rotate(-9deg); }
+  .community-hello { transform:rotate(-5deg); }
+}
+.community-hello { rotate:none;transform:rotate(-5deg); }
+</style>
 </head>
 <body>
 <div class="site-intro" aria-hidden="true">
@@ -405,36 +445,36 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
 <main class="page">
   <section class="hero" aria-labelledby="brand-title">
     <div class="hero-parallax" aria-hidden="true">
-      <img class="hero-cloud hero-cloud-large" data-depth=".09" src="assets/mobile/cloud-1.svg" alt="" decoding="async">
-      <img class="hero-cloud hero-cloud-small" data-depth=".07" src="assets/mobile/cloud-2.svg" alt="" decoding="async">
-      <img class="hero-star hero-star-1" data-depth=".045" src="assets/mobile/star-1.svg" alt="" decoding="async">
-      <img class="hero-star hero-star-2" data-depth=".04" src="assets/mobile/star-2.svg" alt="" decoding="async">
-      <img class="hero-star hero-star-3" data-depth=".035" src="assets/mobile/star-3.svg" alt="" decoding="async">
-      <img class="hero-sea" data-depth="-.065" src="assets/mobile/sea.svg" alt="" decoding="async">
+      <img draggable="false" class="hero-cloud hero-cloud-large" data-depth=".09" src="assets/mobile/cloud-1.svg" alt="" decoding="async">
+      <img draggable="false" class="hero-cloud hero-cloud-small" data-depth=".07" src="assets/mobile/cloud-2.svg" alt="" decoding="async">
+      <img draggable="false" class="hero-star hero-star-1" data-depth=".045" src="assets/mobile/star-1.svg" alt="" decoding="async">
+      <img draggable="false" class="hero-star hero-star-2" data-depth=".04" src="assets/mobile/star-2.svg" alt="" decoding="async">
+      <img draggable="false" class="hero-star hero-star-3" data-depth=".035" src="assets/mobile/star-3.svg" alt="" decoding="async">
+      <img draggable="false" class="hero-sea" data-depth="-.065" src="assets/mobile/sea.svg" alt="" decoding="async">
     </div>
     <header class="brand">
       <h1 id="brand-title" tabindex="-1">AYARIKAPI</h1>
-      <div class="brand-ribbon"><img src="assets/mobile/ribbon.svg" alt="Stream | Voice | Content" width="657" height="62"></div>
+      <div class="brand-ribbon"><img draggable="false" src="assets/mobile/ribbon.svg" alt="Stream | Voice | Content" width="657" height="62"></div>
     </header>
     <div class="hero-artwork">
       <div class="hero-portrait">
         <div class="portrait-effects" aria-hidden="true">
-          <img class="portrait-frame" src="assets/mobile/portrait-frame.webp" alt="" decoding="async">
-          <img class="portrait-phone" src="assets/mobile/telephone.svg" alt="" decoding="async">
-          <img class="portrait-thunder" src="assets/mobile/telephone-thunder.svg" alt="" decoding="async">
-          <img class="portrait-heart heart-first" src="assets/mobile/heart-blue-2.svg" alt="" decoding="async">
-          <img class="portrait-heart heart-second" src="assets/mobile/heart-green-2.svg" alt="" decoding="async">
-          <img class="portrait-heart heart-third" src="assets/mobile/heart-green-1.svg" alt="" decoding="async">
-          <img class="portrait-heart heart-fourth" src="assets/mobile/heart-blue-1.svg" alt="" decoding="async">
+          <img draggable="false" class="portrait-frame" src="assets/mobile/portrait-frame.webp" alt="" decoding="async">
+          <img draggable="false" class="portrait-phone" src="assets/mobile/telephone.svg" alt="" decoding="async">
+          <img draggable="false" class="portrait-thunder" src="assets/mobile/telephone-thunder.svg" alt="" decoding="async">
+          <img draggable="false" class="portrait-heart heart-first" src="assets/mobile/heart-blue-2.svg" alt="" decoding="async">
+          <img draggable="false" class="portrait-heart heart-second" src="assets/mobile/heart-green-2.svg" alt="" decoding="async">
+          <img draggable="false" class="portrait-heart heart-third" src="assets/mobile/heart-green-1.svg" alt="" decoding="async">
+          <img draggable="false" class="portrait-heart heart-fourth" src="assets/mobile/heart-blue-1.svg" alt="" decoding="async">
         </div>
-        <img class="portrait-profile" src="assets/mobile/portrait.webp" width="739" height="622" alt="Rika tersenyum sambil memegang tanaman kecil." fetchpriority="high" decoding="async">
+        <img draggable="false" class="portrait-profile" src="assets/mobile/portrait.webp" width="739" height="622" alt="Rika tersenyum sambil memegang tanaman kecil." fetchpriority="high" decoding="async">
       </div>
     </div>
     <p class="bio"><span class="desktop-bio">Streamer dengan <strong>10K+ pengikut di tiap platform</strong>. Jago streaming, voice acting, dan siap bikin brand kamu trending.</span><span class="mobile-only">Streamer serbabisa dengan<br><strong>10K+ Followers di tiap platform.</strong><br>Jago streaming, voice acting, dan siap bikin brand kamu trending</span></p>
     <ul class="stats" aria-label="Media sosial Ayarikapi">
-      <li><a class="stat" href="https://www.youtube.com/@ayarikapi" target="_blank" rel="noopener noreferrer" data-platform="youtube"><span class="stat-identity"><img src="assets/mobile/youtube.svg" alt="YouTube" decoding="async"><span class="handle">ayarikapi</span></span><span class="count"><strong>10.5K</strong><span>Subscribers</span></span></a></li>
-      <li><a class="stat" href="https://www.tiktok.com/@ayarikapi" target="_blank" rel="noopener noreferrer" data-platform="tiktok"><span class="stat-identity"><img src="assets/mobile/tiktok.svg" alt="TikTok" decoding="async"><span class="handle">ayarikapi</span></span><span class="count"><strong>13K</strong><span>Followers</span></span></a></li>
-      <li><a class="stat" href="https://www.instagram.com/ayarikapi/" target="_blank" rel="noopener noreferrer" data-platform="instagram"><span class="stat-identity"><img src="assets/mobile/instagram.svg" alt="Instagram" decoding="async"><span class="handle">ayarikapi</span></span><span class="count"><strong>14.9K</strong><span>Followers</span></span></a></li>
+      <li><a class="stat" href="https://www.youtube.com/@ayarikapi" target="_blank" rel="noopener noreferrer" data-platform="youtube"><span class="stat-identity"><img draggable="false" src="assets/mobile/youtube.svg" alt="YouTube" decoding="async"><span class="handle">ayarikapi</span></span><span class="count"><strong>10.5K</strong><span>Subscribers</span></span></a></li>
+      <li><a class="stat" href="https://www.tiktok.com/@ayarikapi" target="_blank" rel="noopener noreferrer" data-platform="tiktok"><span class="stat-identity"><img draggable="false" src="assets/mobile/tiktok.svg" alt="TikTok" decoding="async"><span class="handle">ayarikapi</span></span><span class="count"><strong>13K</strong><span>Followers</span></span></a></li>
+      <li><a class="stat" href="https://www.instagram.com/ayarikapi/" target="_blank" rel="noopener noreferrer" data-platform="instagram"><span class="stat-identity"><img draggable="false" src="assets/mobile/instagram.svg" alt="Instagram" decoding="async"><span class="handle">ayarikapi</span></span><span class="count"><strong>14.9K</strong><span>Followers</span></span></a></li>
     </ul>
     <p class="snapshot" id="snapshot">Profile updated - <time datetime="2026-11-26">26 Nov 2026</time></p>
   </section>
@@ -443,7 +483,7 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
     <h2 id="collab-title">Let’s create something<br> together!</h2>
     <div class="collaboration-action">
       <p>Untuk kolaborasi, voice acting, dan<br> brand campaign/partnership</p>
-      <button type="button" id="collab-inquiry" aria-haspopup="dialog"><img class="ui-icon" src="assets/mobile/mail.svg" alt="" decoding="async">Collab with me!</button>
+      <button type="button" id="collab-inquiry" aria-haspopup="dialog"><img draggable="false" class="ui-icon" src="assets/mobile/mail.svg" alt="" decoding="async">Collab with me!</button>
     </div>
   </section>
   <section class="content" aria-labelledby="popular-title">
@@ -462,13 +502,13 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
   <footer aria-label="Support and community">
     <div class="community-art">
       <div class="community-characters" aria-hidden="true">
-        <img class="community-frog" loading="lazy" src="assets/mobile/frog.svg" alt="" decoding="async">
-        <img class="community-grok" loading="lazy" src="assets/mobile/grok.svg" alt="" decoding="async">
-        <img class="community-mascot" loading="lazy" src="assets/mobile/mascot.svg" alt="" decoding="async">
+        <img draggable="false" class="community-frog" loading="lazy" src="assets/mobile/frog.svg" alt="" decoding="async">
+        <img draggable="false" class="community-grok" loading="lazy" src="assets/mobile/grok.svg" alt="" decoding="async">
+        <img draggable="false" class="community-mascot" loading="lazy" src="assets/mobile/mascot.svg" alt="" decoding="async">
         <span class="community-hello">Hi, lol Kiw</span>
       </div>
-      <a class="footer-link footer-support" href="https://tako.id/ayarikapi/gift" target="_blank" rel="noopener noreferrer"><img class="support-art" width="63" height="63" loading="lazy" src="assets/mobile/tako.webp" alt="" decoding="async"><span>Support <strong>Rika</strong> disini!</span></a>
-      <a class="footer-link footer-community" href="https://discord.gg/5unj7mJTQ" target="_blank" rel="noopener noreferrer" aria-label="Join our Community on Discord"><img class="ui-icon" loading="lazy" src="assets/mobile/discord.svg" alt="" decoding="async"><span>Join our Community</span></a>
+      <a class="footer-link footer-support" href="https://tako.id/ayarikapi/gift" target="_blank" rel="noopener noreferrer"><img draggable="false" class="support-art" width="63" height="63" loading="lazy" src="assets/mobile/tako.webp" alt="" decoding="async"><span>Support <strong>Rika</strong> disini!</span></a>
+      <a class="footer-link footer-community" href="https://discord.gg/5unj7mJTQ" target="_blank" rel="noopener noreferrer" aria-label="Join our Community on Discord"><img draggable="false" class="ui-icon" loading="lazy" src="assets/mobile/discord.svg" alt="" decoding="async"><span>Join our Community</span></a>
     </div>
     <div class="credit-strip">Created with <span aria-label="love">♥</span> by <a href="https://github.com/Cloudyamred">cloudyamred</a></div>
   </footer>
@@ -566,6 +606,7 @@ function renderTile(post, platform) {
 
   const image = document.createElement('img');
   image.alt = '';
+  image.draggable = false;
   image.loading = 'lazy';
   image.decoding = 'async';
   image.addEventListener('error', () => image.remove(), {once:true});
@@ -682,28 +723,29 @@ function playVideo(post, platform) {
 document.querySelector('#close-player').addEventListener('click', () => player.close());
 player.addEventListener('close', () => frameSlot.replaceChildren());
 
-async function playSiteIntro() {
+function playSiteIntro() {
   const intro = document.querySelector('.site-intro');
-  if (!document.documentElement.classList.contains('has-intro')) {
+  const root = document.documentElement;
+  if (!root.classList.contains('has-intro')) {
     intro.remove();
-    return;
+    return Promise.resolve();
   }
 
   const main = document.querySelector('main');
   main.inert = true;
-  try {
-    const progress = intro.querySelector('.intro-progress');
-    await progress.animate([{width:'0%'},{width:'100%'}],{
-      duration:1100,easing:'cubic-bezier(.25,.65,.38,1)',fill:'forwards'
-    }).finished;
-    await intro.animate([{opacity:1},{opacity:0}],{
-      duration:240,easing:'ease-out',fill:'forwards'
-    }).finished;
-  } finally {
-    document.documentElement.classList.remove('has-intro');
-    intro.remove();
-    main.inert = false;
-  }
+  return new Promise(resolve => {
+    const fallback = window.setTimeout(finish, 1500);
+    function finish() {
+      window.clearTimeout(fallback);
+      root.classList.remove('has-intro');
+      intro.remove();
+      main.inert = false;
+      resolve();
+    }
+    intro.addEventListener('animationend', event => {
+      if (event.target === intro && event.animationName === 'intro-fade') finish();
+    });
+  });
 }
 
 function revealCollectibleCard() {
@@ -805,7 +847,92 @@ document.querySelectorAll('.hero-parallax .hero-star').forEach((star, index) => 
   star.style.setProperty('--star-delay', (index * 1.4 + Math.random() * 1.2).toFixed(2) + 's');
 });
 
+function preventImageSaveGesture(event) {
+  if (event.target instanceof Element && event.target.matches('.page img, #card-reveal img')) {
+    event.preventDefault();
+  }
+}
+document.addEventListener('contextmenu', preventImageSaveGesture);
+document.addEventListener('dragstart', preventImageSaveGesture);
+
 playSiteIntro().catch(() => {}).then(revealCollectibleCard);
+
+(() => {
+  const settings = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const hero = document.querySelector('.hero');
+  const backdrop = hero.querySelector('.hero-parallax');
+  const animatedRegions = [
+    backdrop,
+    hero.querySelector('.brand-ribbon'),
+    hero.querySelector('.hero-portrait'),
+    document.querySelector('.community-art')
+  ];
+  const layers = Array.from(backdrop.querySelectorAll('[data-depth]'), element => ({
+    element,
+    depth: Number(element.dataset.depth)
+  }));
+
+  let observer;
+  let frame = 0;
+  let backdropVisible = false;
+
+  function updateFrame() {
+    frame = 0;
+    if (!backdropVisible || document.hidden) return;
+    const scroll = Math.min(400, Math.max(0, -hero.getBoundingClientRect().top));
+    for (const {element, depth} of layers) {
+      const offset = Math.max(-25, Math.min(40, scroll * depth));
+      element.style.setProperty('--parallax-y', Math.round(offset * 10) / 10 + 'px');
+    }
+  }
+
+  function requestFrame() {
+    if (backdropVisible && !frame && !document.hidden) {
+      frame = requestAnimationFrame(updateFrame);
+    }
+  }
+
+  function onVisibility() {
+    document.documentElement.classList.toggle('motion-ready', !document.hidden && !settings.matches);
+    requestFrame();
+  }
+
+  function configureMotion() {
+    observer?.disconnect();
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    backdropVisible = false;
+    window.removeEventListener('scroll', requestFrame);
+    window.removeEventListener('resize', requestFrame);
+    document.removeEventListener('visibilitychange', onVisibility);
+    document.documentElement.classList.remove('motion-ready');
+    for (const region of animatedRegions) region.classList.remove('is-in-view');
+    for (const {element} of layers) element.style.removeProperty('--parallax-y');
+    if (settings.matches) return;
+
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          entry.target.classList.toggle('is-in-view', entry.isIntersecting);
+          if (entry.target === backdrop) backdropVisible = entry.isIntersecting;
+        }
+        requestFrame();
+      }, {threshold: 0});
+      for (const region of animatedRegions) observer.observe(region);
+    } else {
+      backdropVisible = true;
+      for (const region of animatedRegions) region.classList.add('is-in-view');
+    }
+    window.addEventListener('scroll', requestFrame, {passive:true});
+    window.addEventListener('resize', requestFrame, {passive:true});
+    document.addEventListener('visibilitychange', onVisibility);
+    onVisibility();
+  }
+
+  if (settings.addEventListener) settings.addEventListener('change', configureMotion);
+  else settings.addListener(configureMotion);
+  configureMotion();
+})();
 </script>
 </body>
 </html>
