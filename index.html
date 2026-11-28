@@ -78,7 +78,6 @@ label{display:grid;gap:4px;font-weight:720;font-size:.89rem}
 input,textarea{width:100%;min-height:42px;padding:8px 10px;background:white;border:1px solid #6a756c;border-radius:0;font-weight:400;font-size:1rem}
 textarea{resize:vertical;min-height:75px}
 .submit{min-height:45px;border:1px solid var(--ink);background:var(--lime);font-weight:800}
-.confirmation{background:var(--aqua);padding:10px;font-size:.9rem}
 @media (min-width:760px){
   .page{width:min(calc(100% - 56px),900px);margin:44px auto;display:grid;grid-template-columns: .91fr 1.09fr}
   .hero{grid-row:span 2;padding:45px 25px 31px;border-right:1.5px solid var(--ink)}
@@ -497,14 +496,13 @@ button.tile .thumb::after{content:"▶";position:absolute;top:50%;left:50%;trans
 <dialog id="inquiry" aria-labelledby="inquiry-title" aria-describedby="form-note">
   <div class="dialog-inner">
     <div class="dialog-head"><h2 id="inquiry-title">Let’s work together!</h2><button type="button" id="close-inquiry" class="close" aria-label="Tutup form">×</button></div>
-    <p class="form-note" id="form-note">Mode prototipe. Pengisian form ini tidak mengirim pesan.</p>
-    <form id="inquiry-form">
+    <p class="form-note" id="form-note">Ceritakan rencana kolaborasimu. Kamu bisa cek dan kirim pesannya di WhatsApp.</p>
+    <form id="inquiry-form" method="dialog">
       <label>Nama<input name="name" autocomplete="name" maxlength="100" required></label>
-      <label>Email<input name="email" type="email" autocomplete="email" maxlength="150" required></label>
+      <label><span>Email <span class="field-notes">(opsional)</span></span><input name="email" type="email" autocomplete="email" maxlength="150"></label>
       <label><span>Brand / organisasi <span class="field-notes">(opsional)</span></span><input name="organization" autocomplete="organization" maxlength="120"></label>
       <label>Ceritakan proyekmu<textarea name="brief" rows="3" maxlength="2000" required></textarea></label>
-      <button class="submit" type="submit">Tes kirim inquiry</button>
-      <p class="confirmation" role="status" hidden></p>
+      <button class="submit" type="submit">Lanjut ke WhatsApp</button>
     </form>
     <a class="contact-link" href="https://www.instagram.com/ayarikapi/" target="_blank" rel="noopener noreferrer">Hubungi lewat Instagram</a>
   </div>
@@ -644,18 +642,23 @@ selectTab(0);
 
 const inquiry = document.getElementById('inquiry');
 const form = document.getElementById('inquiry-form');
-const confirmation = form.querySelector('.confirmation');
 document.getElementById('collab-inquiry').addEventListener('click', () => inquiry.showModal());
 document.getElementById('close-inquiry').addEventListener('click', () => inquiry.close());
-form.addEventListener('input', () => {
-  confirmation.hidden = true;
-});
 form.addEventListener('submit', event => {
   event.preventDefault();
-  confirmation.textContent = 'Simulasi berhasil. Data belum dikirim ke mana pun.';
-  confirmation.hidden = false;
-  form.reset();
-  confirmation.scrollIntoView({block:'nearest'});
+  const data = new FormData(form);
+  const name = data.get('name').trim();
+  const email = data.get('email').trim();
+  const organization = data.get('organization').trim();
+  const brief = data.get('brief').trim();
+  const message = ['Halo Rika! Aku ingin mengajak Ayarikapi berkolaborasi.', '', 'Nama: ' + name];
+  if (organization) message.push('Brand / organisasi: ' + organization);
+  if (email) message.push('Email: ' + email);
+  message.push('', 'Rencana kolaborasi:', brief);
+
+  const chat = new URL('https://wa.me/6282144813718');
+  chat.searchParams.set('text', message.join('\n'));
+  window.location.assign(chat.href);
 });
 
 const player = document.querySelector('#player');
